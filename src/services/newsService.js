@@ -207,9 +207,10 @@ export async function fetchArgentinaNews(category = 'general') {
   if (!allArticles) {
     console.log('Descargando TODAS las noticias en un solo pedido (Gasta 1 token)');
     try {
-      // Pide hasta 50 noticias top para tratar de rellenar todas las categorías
-      const url = `${BASE_URL}/top-headlines?lang=es&country=ar&max=50&token=${API_KEY}`;
-      const res = await fetch(url);
+      // Pide hasta 50 noticias top. Usamos un CORS Proxy para saltar el bloqueo de Vercel
+      const targetUrl = encodeURIComponent(`${BASE_URL}/top-headlines?lang=es&country=ar&max=50&token=${API_KEY}`);
+      const proxyUrl = `https://api.allorigins.win/raw?url=${targetUrl}`;
+      const res = await fetch(proxyUrl);
       if (!res.ok) throw new Error(`GNews error: ${res.status}`);
       const data = await res.json();
 
@@ -252,8 +253,10 @@ export async function fetchTucumanNews() {
 
   try {
     // En el plan gratuito, 'sortby=publishedAt' puede causar errores y las tildes a veces fallan.
-    const url = `${BASE_URL}/search?q=Tucuman&lang=es&country=ar&max=6&token=${API_KEY}`;
-    const res = await fetch(url);
+    const targetUrl = encodeURIComponent(`${BASE_URL}/search?q=Tucuman&lang=es&country=ar&max=6&token=${API_KEY}`);
+    const proxyUrl = `https://api.allorigins.win/raw?url=${targetUrl}`;
+    
+    const res = await fetch(proxyUrl);
     if (!res.ok) throw new Error(`GNews error: ${res.status}`);
     const data = await res.json();
 
